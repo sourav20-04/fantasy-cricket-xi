@@ -19,7 +19,7 @@ function PlayerCard({
     .join("");
 
   return (
-    <div className="flex items-center p-3 gap-3 border rounded-xl border-bg-slate-600 bg-slate-700">
+    <div className="flex items-center my-2 p-3 gap-3 border rounded-xl border-slate-700 bg-[#213046]">
       {/*Avtar */}
       <div className="flex w-12 h-12 bg-slate-500 justify-center items-center rounded-full text-bold text-white">
         {initials}
@@ -44,7 +44,7 @@ function PlayerCard({
         type="button"
         disabled={disable}
         onClick={() => ontoggle(player)}
-        className={`flex w-9 h-9 shrink-0 cursor-pointer items-center justify-center text-xl text-white transition rounded-full ${isSelected ? "bg-red-500 hover:bg-red-500" : disable ? "cursor-not-allowed bg-slate-600 opacity-40" : "bg-emerald-500 hover:bg-emerald-400"}`}
+        className={`flex w-9 h-9 font-bold shrink-0 cursor-pointer items-center justify-center text-3xl text-center text-white transition rounded-full ${isSelected ? "bg-red-500 hover:bg-red-500" : disable ? "cursor-not-allowed bg-slate-600 opacity-40" : "bg-emerald-500 hover:bg-emerald-400"}`}
       >
         {isSelected ? "-" : "+"}
       </button>

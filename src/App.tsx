@@ -64,7 +64,7 @@ function App() {
   };
 
   return (
-    <div>
+    <div className="bg-[#0D1728] h-screen  overflow-hidden pb-3 flex flex-col ">
       <MatchHeader
         title={MATCH_TITLE}
         selectedCount={selectedIds.length}
@@ -77,9 +77,9 @@ function App() {
         onRoleChange={setRoleFilter}
       />
 
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 ">
+      <div className="grid flex-1 min-h-0 grid-cols-1 gap-5 lg:grid-cols-2 px-2 py-1">
         {/*squad pool */}
-        <section>
+        <section className="border border-slate-700 rounded-xl h-full overflow-y-auto hide-scrollbar">
           <SquadPanel
             players={filteredPlayers}
             selectedIds={selectedIds}
@@ -88,7 +88,7 @@ function App() {
           />
         </section>
         {/*playing xi */}
-        <section>
+        <section className="border border-slate-700 rounded-xl h-full overflow-y-auto hide-scrollbar">
           <SelectedTeamPanel
             players={selectedPlayers}
             onToggle={handleToggle}

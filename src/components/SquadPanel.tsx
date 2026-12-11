@@ -15,8 +15,10 @@ function SquadPanel({
   canAdd,
 }: SquadPanelProps) {
   return (
-    <section>
-      <h2>Squad Pool ({players.length})</h2>
+    <section className="p-3 bg-[#131F34]">
+      <h2 className="text-xl px-1 font-semibold text-white ">
+        Squad Pool <span className="text-emerald-500">({players.length})</span>
+      </h2>
       {/*player list */}
       <div>
         {players.map((player) => {

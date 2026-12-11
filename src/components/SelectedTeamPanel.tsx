@@ -8,11 +8,22 @@ interface SelectedTeamPanelProps {
 
 function SelectedTeamPanel({ players, onToggle }: SelectedTeamPanelProps) {
   return (
-    <section>
-      <h2>Your Playing XI ({players.length}/11)</h2>
+    <section className="p-3 bg-[#131F34] h-full">
+      <h2 className="text-xl px-1 font-semibold text-white">
+        Your Playing XI ({players.length}/11)
+      </h2>
 
       {players.length === 0 ? (
-        <p>No players selected yet.</p>
+        <div className="h-10/12 flex items-center justify-center flex-col">
+          <img
+            src="../public/group.svg"
+            alt="No Players"
+            className="w-1/2 h-1/2 text-green-700 invert-75  "
+          />
+          <p className="text-white font-semibold text-xl">
+            No players selected yet.
+          </p>
+        </div>
       ) : (
         <div>
           {players.map((player) => (
@@ -25,6 +36,14 @@ function SelectedTeamPanel({ players, onToggle }: SelectedTeamPanelProps) {
           ))}
         </div>
       )}
+      <div className="grid grid-cols-2 gap-2 pb-2 ">
+        <button className="text-white  py-2 bg-slate-800 font-semibold  border border-slate-500 rounded-xl text-sm">
+          Clear XI
+        </button>
+        <button className="text-white font-semibold bg-emerald-700  py-2 text-sm border border-slate-500 rounded-xl ">
+          Confirm Team
+        </button>
+      </div>
     </section>
   );
 }
