@@ -12,17 +12,15 @@ function PlayerCard({
   ontoggle,
   disable,
 }: playerCardProps) {
-  const initials = player.name
-    .split(" ")
-    .map((word) => word[0])
-    .slice(0, 2)
-    .join("");
-
   return (
     <div className="flex items-center my-2 p-3 gap-3 border rounded-xl border-slate-700 bg-[#213046]">
       {/*Avtar */}
       <div className="flex w-12 h-12 bg-slate-500 justify-center items-center rounded-full text-bold text-white">
-        {initials}
+        <img
+          src={player.image}
+          alt={player.name}
+          className="w-12 h-12 rounded-full object-center object-cover"
+        />
       </div>
 
       {/*player Info*/}

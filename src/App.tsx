@@ -92,6 +92,7 @@ function App() {
           <SelectedTeamPanel
             players={selectedPlayers}
             onToggle={handleToggle}
+            onClear={() => setSelectedIds([])}
           />
         </section>
       </div>

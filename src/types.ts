@@ -10,4 +10,5 @@ export interface Player {
 
   role: PlayerRole;
   credits: number;
+  image: string;
 }

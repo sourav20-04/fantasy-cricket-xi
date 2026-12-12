@@ -4,9 +4,14 @@ import PlayerCard from "./PlayerCard";
 interface SelectedTeamPanelProps {
   players: Player[];
   onToggle: (player: Player) => void;
+  onClear: () => void;
 }
 
-function SelectedTeamPanel({ players, onToggle }: SelectedTeamPanelProps) {
+function SelectedTeamPanel({
+  players,
+  onToggle,
+  onClear,
+}: SelectedTeamPanelProps) {
   return (
     <section className="p-3 bg-[#131F34] h-full">
       <h2 className="text-xl px-1 font-semibold text-white">
@@ -37,7 +42,11 @@ function SelectedTeamPanel({ players, onToggle }: SelectedTeamPanelProps) {
         </div>
       )}
       <div className="grid grid-cols-2 gap-2 pb-2 ">
-        <button className="text-white  py-2 bg-slate-800 font-semibold  border border-slate-500 rounded-xl text-sm">
+        <button
+          onClick={onClear}
+          disabled={players.length === 0}
+          className="text-white cursor-pointer py-2 bg-slate-800 font-semibold  border border-slate-500 rounded-xl text-sm"
+        >
           Clear XI
         </button>
         <button className="text-white font-semibold bg-emerald-700  py-2 text-sm border border-slate-500 rounded-xl ">
